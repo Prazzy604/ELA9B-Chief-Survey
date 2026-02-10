@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Leadership Values Sort</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial; text-align: center; background: #f4f4f4; padding: 20px; }
+    button { font-size: 18px; padding: 15px; margin: 10px; width: 90%; max-width: 400px; }
+    input { font-size: 18px; padding: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>Leadership Qualities Sort</h1>
+
+<div id="start">
+  <p>Enter your name:</p>
+  <input id="nameInput" placeholder="Your first name">
+  <br><br>
+  <button onclick="start()">Start</button>
+</div>
+
+<div id="quiz" style="display:none;">
+  <h2>Which quality is more important?</h2>
+  <button id="a" onclick="pick(0)"></button>
+  <button id="b" onclick="pick(1)"></button>
+</div>
+
+<div id="done" style="display:none;">
+  <h2>Thank you!</h2>
+  <p>Your top quality:</p>
+  <h3 id="topResult"></h3>
+</div>
+
+<script>
+const qualities = [
+  "Hunter","Listener","Put the People First","Provider",
+  "Having Self-Awareness","Peacekeeper","Creates solutions",
+  "Calm and collected demeanor","Always has a strategy",
+  "Protector","Decision Maker",
+  "Tries to understand what the culture needs most",
+  "Big Voice and a Great Speaker","No fear","Convincing",
+  "Gets people willing to die for their culture","Kind",
+  "Confident","Prepared","Willing to take critique and feedback"
+];
+
+let name = "";
+let scores = {};
+let round = 0;
+let a, b;
+
+qualities.forEach(q => scores[q] = 0);
+
+function start() {
+  name = document.getElementById("nameInput").value.trim();
+  if (!name) return alert("Please enter your name.");
+  document.getElementById("start").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  next();
+}
+
+function next() {
+  if (round >= 30) return finish();
+  a = qualities[Math.floor(Math.random() * qualities.length)];
+  b = qualities[Math.floor(Math.random() * qualities.length)];
+  if (a === b) return next();
+  document.getElementById("a").innerText = a;
+  document.getElementById("b").innerText = b;
+}
+
+function pick(choice) {
+  scores[choice === 0 ? a : b]++;
+  round++;
+  next();
+}
+
+function finish() {
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("done").style.display = "block";
+  const top = Object.keys(scores).sort((x,y)=>scores[y]-scores[x])[0];
+  document.getElementById("topResult").innerText = top;
+}
+</script>
+
+</body>
+</html>
